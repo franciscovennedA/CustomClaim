@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "customclaim",
+  "version": "${version}",
+  "name": "CustomClaim",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/customclaim/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.venned.customclaim.client.MainDataGenerator"
+    ],
+    "client": [
+      "com.venned.customclaim.client.MainClient"
+    ],
+    "main": [
+      "com.venned.customclaim.Main"
+    ]
+  },
+  "mixins": [
+    "customclaim.mixins.json",
+    {
+      "config": "customclaim.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
